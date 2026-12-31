@@ -1,0 +1,4 @@
+test_id,test_case,inputs,expected,observed,pass_fail,evidence
+V01,Normal input (based on supplied T08),"reset=0, enable=1, input_a=1, input_b=1",output=1,output=1,PASS,"Python check: 0,1,1,1 -> 1; agrees with supplied T08 expected_output=1."
+V02,Missing input,"reset=0, enable=1, input_a=1, input_b=missing",Reject/flag the record; do not calculate or substitute an output.,Validation rejected the record because input_b is missing.,PASS,Python input-validation check: missing input_b raised a validation error; no default value was inserted.
+V03,Constraint violation,"reset=0, enable=1, input_a=2, input_b=1",Reject/flag the record because binary inputs must be 0 or 1.,"Validation rejected the record because input_a=2 is outside the allowed set {0,1}.",PASS,Python input-validation check: input_a=2 raised a validation error; no output was generated.

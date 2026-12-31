@@ -1,0 +1,8 @@
+Task 1 validation execution evidence
+Supplied rows processed: 16
+Observed outputs matching supplied expected_output: 16/16
+Mismatch count: 0
+V01: inputs (0,1,1,1) -> observed output 1; expected output 1; PASS
+V02: input_b missing -> rejected with validation error; PASS
+V03: input_a=2 -> rejected as non-binary; PASS
+Note: V02 and V03 are synthetic validation examples created because the supplied 16-row dataset contains only valid binary inputs.
